@@ -1,5 +1,7 @@
 # Artifacts (`artifacts` / `@no3ma/artifacts`)
 
+[crates.io](https://crates.io/crates/artifacts) · [docs.rs](https://docs.rs/artifacts) · [Releases](https://github.com/no3ma-platform/artifacts/releases) · [CI](https://github.com/no3ma-platform/artifacts/actions/workflows/ci.yml) · [no3ma](https://no3ma.com)
+
 **AI-first structured storage for living human-and-agent knowledge** — typed, versioned, cross-linked records with lazy migration, crisp search, Dolt-style branching, and replaceable backends behind one clean CLI, Rust crate, and zero-dependency TypeScript runtime.
 
 ## Why Artifacts
@@ -27,9 +29,13 @@ cargo install artifacts
 cargo add artifacts
 ```
 
+Prebuilt macOS and Linux binaries are attached to [GitHub Releases](https://github.com/no3ma-platform/artifacts/releases).
+
 Optional Cargo features (all enabled by default): `sqlite` (bundled SQLite + FTS5), `mcp` (stdio JSON-RPC 2.0 MCP server), `http` (sync `HttpStore` client). With `default-features = false`, only the core kernel and filesystem backend are compiled (dropping bundled SQLite, MCP, and TLS/HTTP dependencies).
 
 ### TypeScript / Cloudflare Workers (`npm`)
+
+_`@no3ma/artifacts` is publishing to npm soon — available from source in [`ts/`](ts/) today._
 
 ```bash
 npm install @no3ma/artifacts
