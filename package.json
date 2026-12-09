@@ -1,0 +1,61 @@
+{
+  "name": "@no3ma/artifacts",
+  "version": "0.1.0",
+  "private": false,
+  "license": "MIT OR Apache-2.0",
+  "description": "AI-first structured storage for living human-and-agent knowledge — typed, versioned, cross-linked records with lazy migration, crisp search, and replaceable backends.",
+  "homepage": "https://github.com/no3ma-platform/artifacts#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/no3ma-platform/artifacts.git"
+  },
+  "bugs": {
+    "url": "https://github.com/no3ma-platform/artifacts/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": ["artifacts", "ai", "knowledge", "storage", "schema", "cloudflare-workers"],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    },
+    "./store": {
+      "types": "./dist/store/index.d.ts",
+      "import": "./dist/store/index.js"
+    },
+    "./http": {
+      "types": "./dist/http.d.ts",
+      "import": "./dist/http.js"
+    }
+  },
+  "files": [
+    "dist",
+    "conformance",
+    "LICENSE-APACHE",
+    "LICENSE-MIT",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.src.json --noEmit",
+    "build": "node ts/scripts/build.mjs",
+    "prepack": "npm run build",
+    "test": "npm run typecheck && npm run build && node --test ts/tests/*.test.ts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "typescript": "7.0.2"
+  }
+}

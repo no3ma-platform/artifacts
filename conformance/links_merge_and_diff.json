@@ -1,0 +1,32 @@
+{
+  "base": {
+    "key": "strategy/options/modern-v2",
+    "shape": "strategy/strategic_option@2",
+    "id": "opt-v2cd",
+    "fields": { "title": "Platform First", "domains": ["dom-mcds"], "status": "exploring", "priority": "medium" },
+    "body": "## thesis\n\nInitial thesis.\n\n## log\n\n- Entry 0"
+  },
+  "ours": {
+    "key": "strategy/options/modern-v2",
+    "shape": "strategy/strategic_option@2",
+    "id": "opt-v2cd",
+    "fields": { "title": "Platform First", "domains": ["dom-mcds"], "status": "active", "priority": "medium" },
+    "body": "## thesis\n\nInitial thesis.\n\n## log\n\n- Entry 0\n- Entry A (agent 1)"
+  },
+  "theirs": {
+    "key": "strategy/options/modern-v2",
+    "shape": "strategy/strategic_option@2",
+    "id": "opt-v2cd",
+    "fields": { "title": "Platform First", "domains": ["dom-mcds"], "status": "exploring", "priority": "high" },
+    "body": "## thesis\n\nInitial thesis.\n\n## log\n\n- Entry 0\n- Entry B (agent 2)"
+  },
+  "expect_merged_fields": {
+    "status": "active",
+    "priority": "high"
+  },
+  "expect_log_contains": [
+    "- Entry 0",
+    "- Entry A (agent 1)",
+    "- Entry B (agent 2)"
+  ]
+}

@@ -1,0 +1,46 @@
+[package]
+name = "artifacts"
+version = "0.1.0"
+edition = "2024"
+publish = true
+license = "MIT OR Apache-2.0"
+description = "AI-first structured storage for living human-and-agent knowledge — typed, versioned, cross-linked records with lazy migration, crisp search, and replaceable backends."
+repository = "https://github.com/no3ma-platform/artifacts"
+documentation = "https://docs.rs/artifacts"
+readme = "README.md"
+keywords = ["artifacts", "ai", "knowledge", "storage", "schema"]
+categories = ["command-line-utilities", "database", "development-tools"]
+exclude = [
+  "*.tgz",
+  "anchor.yml",
+  "dist/",
+  "node_modules/",
+  ".github/",
+  "package.json",
+  "package-lock.json",
+  "tsconfig*.json",
+  "ts/",
+  # Cross-language Rust <-> TS E2E suite requires the sibling `ts/` workspace + Node.
+  "tests/http_store.rs",
+]
+
+[[bin]]
+name = "artifacts"
+path = "src/main.rs"
+
+[features]
+default = ["sqlite", "mcp", "http"]
+sqlite = ["dep:rusqlite"]
+mcp = []
+http = ["dep:ureq"]
+
+# Lean sync-first dependencies: hooks and local checks must start in single-digit milliseconds.
+[dependencies]
+regex-lite = "0.1.9"
+ring = "0.17.14"
+rusqlite = { version = "0.32", features = ["bundled"], optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+toml = "0.8"
+ureq = { version = "3", default-features = false, features = ["rustls"], optional = true }
+yaml_serde = "0.10"

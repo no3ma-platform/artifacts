@@ -1,0 +1,32 @@
+{
+  "valid_keys": [
+    "strategy/options/platform-first",
+    "architecture/code/shared/artifacts/anchor",
+    "domains/strategy"
+  ],
+  "invalid_keys": [
+    "",
+    "/strategy/options",
+    "strategy/",
+    "single-segment",
+    "strategy/../escape",
+    "strategy/bad space"
+  ],
+  "valid_shapes": [
+    { "raw": "strategic_option@2", "namespace": null, "name": "strategic_option", "version": 2 },
+    { "raw": "strategy/strategic_option@1", "namespace": "strategy", "name": "strategic_option", "version": 1 }
+  ],
+  "invalid_shapes": [
+    "strategic_option",
+    "strategic_option@0",
+    "a/b/c@1",
+    "@1"
+  ],
+  "valid_ids": ["dom-mcds", "opt-4m1x", "mod-7xcd"],
+  "invalid_ids": ["d-1234", "dom-123", "dom-12345", "DOM-1234", "dom_1234"],
+  "seeded_mint": {
+    "prefix": "opt",
+    "seed": "platform-first",
+    "collision_avoidance": true
+  }
+}

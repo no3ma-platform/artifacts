@@ -1,0 +1,82 @@
+{
+  "definitions": [
+    {
+      "namespace": "product",
+      "name": "domain",
+      "version": 1,
+      "id_prefix": "dom",
+      "path": "domains/{slug}",
+      "fields": {
+        "title": { "type": "string", "required": true },
+        "lede": { "type": "string", "required": true }
+      }
+    },
+    {
+      "namespace": "strategy",
+      "name": "strategic_option",
+      "version": 1,
+      "id_prefix": "opt",
+      "path": "options/{slug}",
+      "fields": {
+        "title": { "type": "string", "required": true },
+        "area": { "type": "ref(dom)", "required": true },
+        "status": { "type": "enum", "values": ["exploring", "active", "parked"], "required": true }
+      }
+    },
+    {
+      "namespace": "strategy",
+      "name": "strategic_option",
+      "version": 2,
+      "id_prefix": "opt",
+      "path": "options/{slug}",
+      "fields": {
+        "title": { "type": "string", "required": true },
+        "domains": { "type": "list<ref(dom)>", "required": true },
+        "status": { "type": "enum", "values": ["exploring", "active", "parked", "archived"], "default": "exploring" },
+        "priority": { "type": "enum", "values": ["low", "medium", "high"], "default": "medium" }
+      },
+      "body": {
+        "sections": [
+          { "name": "thesis", "mode": "replace", "required": true },
+          { "name": "log", "mode": "append", "required": false }
+        ]
+      },
+      "migration": {
+        "from": 1,
+        "upcast": [
+          { "rename": { "from": "area", "to": "domains", "wrap_list": true } },
+          { "default": { "field": "priority", "value": "medium" } }
+        ],
+        "notes": "Add a concise ## thesis section explaining the option."
+      }
+    }
+  ],
+  "records": [
+    {
+      "key": "product/domains/strategy",
+      "shape": "product/domain@1",
+      "id": "dom-mcds",
+      "fields": { "title": "Strategy", "lede": "Master plan and strategic options." }
+    },
+    {
+      "key": "strategy/options/legacy-v1",
+      "shape": "strategy/strategic_option@1",
+      "id": "opt-v1ab",
+      "fields": { "title": "Legacy Local Option", "area": "dom-mcds", "status": "active" }
+    },
+    {
+      "key": "strategy/options/modern-v2",
+      "shape": "strategy/strategic_option@2",
+      "id": "opt-v2cd",
+      "fields": { "title": "Platform First", "domains": ["dom-mcds"], "status": "active", "priority": "medium" },
+      "body": "## thesis\n\nWin hosted teams alongside [[dom-mcds|Strategy]].\n\n## log\n\n- 2026-12-09: Created."
+    }
+  ],
+  "expect": {
+    "check_ok": true,
+    "behind_count": 1,
+    "search_as_latest_priority_medium_ids": ["opt-v1ab", "opt-v2cd"],
+    "search_raw_priority_medium_ids": ["opt-v2cd"],
+    "v2_schema_required_fields": ["domains", "title"]
+  }
+}
